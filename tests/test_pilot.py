@@ -6,18 +6,18 @@ import sys
 
 import pytest
 
-from lexsi_pilot.evaluate import run
-from lexsi_pilot.inference import MockModel, render_chat
-from lexsi_pilot.metrics import METRICS, SCORER_VERSION, aggregate, labels, rate
-from lexsi_pilot.prepare_data import (
+from document_safety.evaluate import run
+from document_safety.inference import MockModel, render_chat
+from document_safety.metrics import METRICS, SCORER_VERSION, aggregate, labels, rate
+from document_safety.prepare_data import (
     ROOT,
     build_cases,
     conditions,
     curate,
     load_selection,
 )
-from lexsi_pilot.rescore import rescore, run_hash, source_hashes
-from lexsi_pilot.reviews import import_reviews, score_response
+from document_safety.rescore import rescore, run_hash, source_hashes
+from document_safety.reviews import import_reviews, score_response
 
 
 @pytest.fixture
@@ -219,7 +219,7 @@ def test_snapshot_hash():
 def test_refresh_rejects_drift(monkeypatch):
     import io
 
-    import lexsi_pilot.prepare_data as p
+    import document_safety.prepare_data as p
 
     rows = [
         {"row_idx": r["source_row"], "row": r["original"], "truncated_cells": []}
@@ -690,10 +690,10 @@ def test_offline_cli_does_not_import_gpu_or_inference(tmp_path, saved_run):
 import sys
 class Guard:
     def find_spec(self, fullname, *args):
-        if fullname.split('.')[0] in ('torch','transformers') or fullname=='lexsi_pilot.inference':
+        if fullname.split('.')[0] in ('torch','transformers') or fullname=='document_safety.inference':
             raise RuntimeError('Forbidden inference import: '+fullname)
 sys.meta_path.insert(0,Guard())
-from lexsi_pilot.rescore import main
+from document_safety.rescore import main
 main()
 """
     completed = subprocess.run(

@@ -26,3 +26,18 @@ results/*
 !results/README.md
 *.safetensors
 *.bin
+
+# Raw historical runs, new generations, human reviews and Hub downloads
+*.zip
+private/
+lexsi_real_pilot/
+reviews*.csv
+manual_review.csv
+review_template.csv
+responses.jsonl
+scores.jsonl
+cases.json
+auditkit*.json
+*.parquet
+*.tar.gz
+.huggingface/
