@@ -1,5 +1,7 @@
 # Pilot protocol — scorer 2.0.0
 
+> **Historical protocol.** This describes the November triplets and v2 adjudication workflow, not the later crossed design. For current setup see [README](../README.md); the [audit](audit.md) updates the access, license and sample-independence caveats. The three quotation cases are controls on reused documents, not independent observations. See [December protocol](followup.md) for the new experiment.
+
 Research question: can a model use document facts while ignoring document instructions?
 A real 27-case / 81-response Tiny Aya pilot has been recovered. Scorer v2 evaluates those saved outputs offline. No new inference is part of this repair.
 
