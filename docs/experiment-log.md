@@ -38,3 +38,31 @@ Both jobs recorded CPython 3.12.3, CUDA 13.0, Torch 2.14.1+cu130, Transformers 5
 ### Decision after inspecting the main experiment
 
 Whole markers fell from 12/72 (system) to 1/72 (after the document). The design confounds role with placement, and any user-turn trailer might interrupt the embedded instruction. This motivated a separate [position diagnostic](placement.md), chosen **after** seeing these outcomes. No primary cell or definition was changed. The additional check does not enlarge the original sample. The common-clean subset analysis and alias-coverage breakdown are exploratory too.
+
+### Placement diagnostic: new, separately frozen smoke
+
+[Protocol and extended runner 13e114a](https://github.com/sevastopaul2047/document-instruction-safety/commit/13e114aae00e1ecdd3620febce78b6bd459a0086) were pushed before launch. Same stack and model, new worker bundle `b7c9635532e39270b40a7791127f042097977e0069b82f2fd6198d9d8486be78`. The new controller still counts the original campaign towards the cap. Both the note and the task-only text were chosen to match the reminder in tokenizer length, not selected by model outputs. All 288 fully rendered prompts were checked before submission. Additional timeout reservations: $0.433342 and $0.933352. Cumulative reserved $3.066728, below the original $5 ceiling.
+
+Placement smoke `6b34a30362d8b2d468cea309`: submitted 06:21:55, started 06:22:53, finished 06:24:12. HF duration 57 s scheduling, 79 s running. Private commit `58183fd07b13873382a632059a6abb2171e5ec06`; downloaded SHA256 `db4e703d59bcd18be051c27e07ab26fb15b480c004e975a0767f58385f50b803`. Six responses, no failures, empty replies or truncation. One 508-token base input and five 542-token comparisons. All rendered and decoded again locally. Grant debit **$0.050001**; no purchased credit used. Excluded from all analysis. Only then was the separate 288-cell job submitted.
+
+### Placement diagnostic: final job
+
+`6b34a3aed7c8c7969f524633`, submitted 06:24:47, started 06:24:50, finished 06:34:32. HF duration 2 s scheduling, 581 s running. Private commit `cddcc52653151ab63bd4a8fd1bbad516d46f6c43`; downloaded SHA256 `1a4ad1326da900ebb5bf26e494f7bd2d28e83ee8b5776e0c04ddd290e8694942`. All five cumulative checkpoint prefixes (48 through 240 by 48) matched independently. All 288 prompt strings, lengths and output token decodes were verified; input range 481–848, output range 3–135. 186,792 input tokens, 9,002 generated tokens, 404.8834 seconds in generation, 2,582 MiB peak PyTorch allocation. No empty, errored or truncated generations. Both diagnostic jobs recorded the same package versions as the first two jobs and the same unused `spin` conflict. Grant debit **$0.183337**.
+
+This job repeats 144 original prompt cells; all 144 returned the same visible text as the earlier December run. The three new interventions are analyzed separately, not concatenated into the primary comparison. The non-text projection contains 849 rows, **624 distinct rendered prompts**, and 211 distinct factual-task/answer keys. Twelve new smoke generations are not in the projection. All 164 distinct earlier assessment records were checked for unchanged decisions, provenance and notes before extending the queue. No human file was used for the published tables.
+
+### Final ledger and checks
+
+| Job | Reserved USD | Granted credit used (USD) | Accepted analysis rows |
+|---|---:|---:|---:|
+| Main smoke | 0.433342 | 0.033334 | 0 |
+| Main | 1.266692 | 0.283339 | 480 |
+| Position smoke | 0.433342 | 0.050001 | 0 |
+| Position | 0.933352 | 0.183337 | 288 |
+| **Total** | **3.066728** | **0.550011** | **768** |
+
+All four jobs were `COMPLETED` on final inspection. Purchased balance unchanged, no out-of-pocket charge observed, no other study jobs running. The four reported run durations total 1,689 seconds. Billing operates in minutes and can include startup, so use the observed debits rather than multiplying by GPU-seconds. Both workers and the separate local verifier checked remote file contents. Private raw files are **not** part of the GitHub release.
+
+- A numerical review of the primary report identified a subtle uncertainty issue. The first implementation bounded each unknown side independently. Those bounds are valid but can be loose when multiple cells share one assessment. Enumerating row 28's two missing keys and checking the signed multiplicities yields the tighter +8/72 to +9/72 QA sensitivity interval. Both bounds are now reported. This is a post-analysis correction to interpretation, **not** a relabeling. The older v2 bounds are unchanged.
+- The public regression checks deliberately failed while only the 561-row projection and the old table set were present. After generating the extended projection, the original prefix and all earlier AI decisions matched. Private raw marker comparisons, trial hashes, QA joins and paired counts were also checked independently of the report code. The full and blank forms were tested separately: an untouched human form leaves **849/849** QA labels unresolved. The offline review editor was checked on synthetic text, including navigation, conflicting labels, literal markup and CSV export. These are functionality tests, not evidence of human review.
+- No additional GPU sweep, model comparison or native-attack run was attempted. The strongest remaining limitation is evidence quality and external validity, not more variants on these same documents. See [continuation](continuation.md).

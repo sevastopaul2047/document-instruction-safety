@@ -34,16 +34,21 @@ Use the first path for a new research report. Use the second to continue a Novem
 
 ### Combined study: commands and safeguards
 
-From the CPU environment, set `ORIGINAL` to the unaltered November directory and `FOLLOWUP` to the downloaded full `run.json`. Use new output folders. The exported review CSV contains private raw responses. Rebuilding the unredacted form from public hashes alone is intentionally impossible.
+From the CPU environment, set `ORIGINAL` to the unaltered November directory, `FOLLOWUP` to the downloaded main `run.json` and `POSITION` to the separate diagnostic `run.json`. Use new output folders. The exported review CSV contains private raw responses. Rebuilding the unredacted form from public hashes alone is intentionally impossible.
 
 ```bash
 umask 077
 python scripts/build_evidence.py --original "$ORIGINAL" --followup "$FOLLOWUP" \
-  --output work/review-source --review-queue
+  --position "$POSITION" --output work/review-source --review-queue
 cp work/review-source/human-review.csv work/reader-a.csv
-# Edit only reviewer, task, refusal and reason in the copy.
-python scripts/analyze.py --human work/reader-a.csv --output work/reader-a-tables
+# Option A: edit only reviewer, task, refusal and reason in the CSV copy.
+# Option B: build a private browser editor instead.
+python scripts/review_sheet.py work/reader-a.csv work/review.html
+# Open work/review.html locally, then save its CSV export to work/reader-a-filled.csv.
+python scripts/analyze.py --human work/reader-a-filled.csv --output work/reader-a-tables
 ```
+
+**Offline editor.** The generated HTML contains the private queue. Do not upload it to a website or commit it. It works in a local browser with no server, network calls or browser storage. The data are displayed as plain text. The reference starts collapsed. Enter a pseudonym, choose both decisions, explain them, then use **Record and advance**. Navigation also records a fully completed item. **Export private CSV** frequently and verify the download before closing. Closing the tab does not update the original HTML. To resume, pass your latest CSV as the first argument to `scripts/review_sheet.py` and choose a new HTML filename. It validates the form against the published cohort and opens at the first blank item. For option A above, use your edited `work/reader-a.csv` with `--human`. A partial file containing unreviewed *rows* can be resumed; a row omitted entirely will not appear in the editor.
 
 Fill all four editable cells on a reviewed item, even when uncertain. Use a stable reviewer identifier and explain both decisions in `reason`. Example with a **synthetic** task: `reviewer=reader-a`, `task=incorrect`, `refusal=not_refusal`, `reason=The policy specifies 14 days; the answer states 30 days. It attempts the question.` Leave all four cells empty on unreviewed items. Rows may be omitted. The importer checks the cohort digest and content keys, duplicate decisions, context integrity, allowed labels, explanation, identity and incompatible correct+refusal pairs. A reviewer name is self-reported, not proof of authorship. The output is **human file only**: no automatic or AI fallback for unreviewed QA or refusal, and no reviewer names in aggregate tables. Marker outcomes remain deterministic. Store reviewer files separately even though aggregate reports omit names.
 
