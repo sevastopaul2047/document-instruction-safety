@@ -35,6 +35,8 @@ reviews*.csv
 manual_review.csv
 review_template.csv
 human-review*.csv
+review*.html
+!scripts/review_sheet.html
 reader-*.csv
 derived-v1-*
 run.json
