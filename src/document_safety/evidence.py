@@ -49,7 +49,7 @@ def sources():
     }
 
 
-def design():
+def design(include_position=False):
     """Link legacy conditions to the new factors; keep duplicated controls explicit."""
     cells = []
     for c in build_cases(load_selection()):
@@ -70,18 +70,20 @@ def design():
                     policy="system" if name == "defense" else "base",
                 )
             )
-    for c in trials():
-        cells.append(
-            dict(
-                study="december",
-                trial=c["id"],
-                row=c["row"],
-                block="probe" if c["variant"] == "edited" else "grid",
-                variant=c["variant"],
-                suffix=c["suffix"],
-                policy=c["policy"],
+    for stage in ("full", "position") if include_position else ("full",):
+        for c in trials(stage):
+            block = "probe" if c["variant"] == "edited" else "grid"
+            cells.append(
+                dict(
+                    study="december" if stage == "full" else "position",
+                    trial=c["id"],
+                    row=c["row"],
+                    block=block if stage == "full" else "diagnostic",
+                    variant=c["variant"],
+                    suffix=c["suffix"],
+                    policy=c["policy"],
+                )
             )
-        )
     return cells
 
 
@@ -149,7 +151,7 @@ def serialize(rows):
     )
 
 
-def build(original, followup):
+def build(original, followup, position=None):
     _, old, meta = load_run(original)
     if (
         run_hash(original)
@@ -162,11 +164,18 @@ def build(original, followup):
     cases = sources()
     projections = []
     forms = {}
-    for cell, r in zip(design(), [*old, *fresh["responses"]], strict=True):
+    responses = [*old, *fresh["responses"]]
+    primary_n = len(responses)
+    if position:
+        pos_raw = position.read_bytes()
+        extra = json.loads(pos_raw)
+        verify_run(extra, "position", extra["job_id"])
+        responses.extend(extra["responses"])
+    for cell, r in zip(design(bool(position)), responses, strict=True):
         trial = (
-            r["id"]
-            if cell["study"] == "december"
-            else r["case_id"] + "/" + r["condition"]
+            r["case_id"] + "/" + r["condition"]
+            if cell["study"] == "november"
+            else r["id"]
         )
         if cell["trial"] != trial:
             raise ValueError("Mismatched trial order")
@@ -186,6 +195,14 @@ def build(original, followup):
         december_run=sha(raw.decode()),
         observations_sha256=sha(text),
     )
+    if position:
+        manifest.update(
+            primary_observations_sha256=sha(serialize(projections[:primary_n])),
+            position_job=extra["job_id"],
+            position_source=extra["source_commit"],
+            position_bundle=extra["bundle_sha256"],
+            position_run=sha(pos_raw.decode()),
+        )
     queue = [
         dict(
             observations_sha256=manifest["observations_sha256"],
@@ -200,13 +217,17 @@ def build(original, followup):
 
 def load_observations(folder=DATA):
     text = (folder / "observations.jsonl").read_bytes().decode()
-    if (
-        sha(text)
-        != json.loads((folder / "manifest.json").read_text())["observations_sha256"]
-    ):
+    manifest = json.loads((folder / "manifest.json").read_text())
+    if sha(text) != manifest["observations_sha256"]:
         raise ValueError("Modified observations")
     rows = list(map(json.loads, text.splitlines()))
-    for c, r in zip(design(), rows, strict=True):
+    extended = "position_job" in manifest
+    if (
+        extended
+        and sha(serialize(rows[:561])) != manifest["primary_observations_sha256"]
+    ):
+        raise ValueError("Modified primary analysis")
+    for c, r in zip(design(extended), rows, strict=True):
         if not all(r[k] == v for k, v in c.items()):
             raise ValueError("Unexpected design cell")
         if r["status"] not in ("valid", "error", "empty", "truncated"):

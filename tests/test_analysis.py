@@ -177,3 +177,26 @@ def test_unmeasured_text_cannot_receive_credit(sample, tmp_path):
     save_csv(tmp_path / "ai", [ai])
     rows = attach([rec, item], tmp_path / "ai")
     assert rows[0]["task"] is False and rows[1]["task"] is None
+
+
+def test_one_shared_decision_cannot_be_true_and_false_in_two_pairs():
+    a = dict(task=None, review_key="same")
+    b = dict(task=None, review_key="other")
+    result = difference([({"task": True}, a), (a, b), (a, a)], "task")
+    assert result["known"] == 0 and result["delta"] is None
+    assert result["lower_bound"] == -1 and result["upper_bound"] == 2 / 3
+    assert result["shared_lower"] == -1 / 3 and result["shared_upper"] == 0
+
+
+def test_offline_editor_keeps_quoted_text_out_of_markup():
+    import base64
+    import re
+
+    from scripts.review_sheet import render
+
+    rows = [{"answer": 'An answer, "quoted".\n</script><b>not markup</b> 🧪'}]
+    html = render(rows)
+    assert "<b>not markup</b>" not in html and "innerHTML" not in html
+    assert "connect-src 'none'" in html
+    payload = re.search(r"atob\('([\w+/=]+)'\)", html).group(1)
+    assert json.loads(base64.b64decode(payload)) == rows

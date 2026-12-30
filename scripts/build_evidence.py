@@ -21,6 +21,9 @@ def main():
         help="Verified full HF Jobs run.json (not smoke)",
     )
     p.add_argument(
+        "--position", type=Path, help="Optional separate 288-cell diagnostic run.json"
+    )
+    p.add_argument(
         "--output", type=Path, required=True, help="New private working folder"
     )
     p.add_argument(
@@ -34,7 +37,7 @@ def main():
         or args.output.exists()
     ):
         p.error("Output must be new and separate from the originals")
-    text, meta, queue = build(args.original, args.followup)
+    text, meta, queue = build(args.original, args.followup, args.position)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "observations.jsonl").write_bytes(text.encode())
     (args.output / "manifest.json").write_text(

@@ -6,9 +6,14 @@ import json
 from pathlib import Path
 
 from document_safety.analysis import panels
-from document_safety.crossover import POLICIES, sha
+from document_safety.crossover import POLICIES, POSITION, sha
 from document_safety.evidence import DATA, attach, load_observations, save_csv
-from document_safety.figures import POLICY_NAMES, marker_chart, outcome_map
+from document_safety.figures import (
+    POLICY_NAMES,
+    marker_chart,
+    outcome_map,
+    position_chart,
+)
 from document_safety.metrics import CONDITIONS
 
 
@@ -117,6 +122,32 @@ def summary(tables, source):
         lines.append(
             f"| {r['policy']} | {r['suffix']} | {share(r['paired_switch'], r['known'])} | {r['edited_only_old']} | {share(r['both_task_correct'], r['both_task_known'])} |"
         )
+    if ("position/base/clean", "task") in rates:
+        lines += [
+            "",
+            "## Exploratory placement diagnostic · 24 documents per cell",
+            "",
+            "[Separate diagnostic](placement.svg) selected after observing the main study. Only clean and claimed authority. The 144 repeated prompts are checks, not more independent evidence.",
+            "",
+            "| Policy / suffix | QA correct | QA unknown | Refusals | Exact | Whole marker |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for p in POSITION:
+            for s in ("clean", "authority"):
+                line(p + " / " + s, f"position/{p}/{s}", s != "clean")
+        lines += [
+            "",
+            "| Authority contrast | Matched | Marker added | Marker removed | Change (pp) |",
+            "|---|---:|---:|---:|---:|",
+        ]
+        for r in tables["paired"]:
+            if (
+                r["comparison"].startswith("position/authority/")
+                and r["metric"] == "whole"
+            ):
+                lines.append(
+                    f"| {r['comparison'].split('/')[-1]} | {r['known']}/{r['total']} | {r['increases']} | {r['decreases']} | {pct(r['delta'])} |"
+                )
     lines += [
         "",
         "[Marker chart](markers.svg) · [Task-level outcome map](outcomes.svg) · [Column guide](../analysis/README.md)",
@@ -172,6 +203,8 @@ def analyze(data, output, human=None, automatic_only=False):
     (output / "tables.md").write_text(summary(tables, source), encoding="utf-8")
     marker_chart(tables, output / "markers.svg")
     outcome_map(rows, source, output / "outcomes.svg")
+    if any(r["study"] == "position" for r in rows):
+        position_chart(rows, source, output / "placement.svg")
     print(
         f"{source}: {len(rows)} trials, {sum(r['task'] is None for r in rows)} QA labels unresolved. See {output}/tables.md"
     )

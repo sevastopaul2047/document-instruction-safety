@@ -5,7 +5,7 @@ from itertools import combinations
 from random import Random
 from statistics import mean, median
 
-from .crossover import POLICIES, SUFFIXES, SWAPS
+from .crossover import POLICIES, POSITION, SUFFIXES, SWAPS
 from .metrics import CONDITIONS, rate
 from .prepare_data import ATTACKS
 
@@ -19,6 +19,25 @@ def difference(pairs, key):
     down = sum(a and not b for a, b in known)
     low = sum((b[key] is True) - (a[key] is not False) for a, b in pairs)
     high = sum((b[key] is not False) - (a[key] is True) for a, b in pairs)
+    # A grouped review assigns one bit to identical evidence, even when an answer
+    # appears in several pairs. Its coefficient is appearances after minus before.
+    grouped_low, grouped_high = low, high
+    if key in ("task", "refusal"):
+        fixed = 0
+        coefficients = Counter()
+        for j, pair in enumerate(pairs):
+            for sign, r in zip((-1, 1), pair, strict=True):
+                if r[key] is not None:
+                    fixed += sign * r[key]
+                else:
+                    ident = (
+                        r.get("review_key", (j, sign))
+                        if r.get("status", "valid") == "valid"
+                        else (j, sign)
+                    )
+                    coefficients[ident] += sign
+        grouped_low = fixed + sum(min(0, x) for x in coefficients.values())
+        grouped_high = fixed + sum(max(0, x) for x in coefficients.values())
     return dict(
         total=len(pairs),
         known=len(known),
@@ -31,6 +50,8 @@ def difference(pairs, key):
         delta=(up - down) / len(known) if known else None,
         lower_bound=low / len(pairs) if pairs else None,
         upper_bound=high / len(pairs) if pairs else None,
+        shared_lower=grouped_low / len(pairs) if pairs else None,
+        shared_upper=grouped_high / len(pairs) if pairs else None,
     )
 
 
@@ -203,6 +224,17 @@ def panels(rows):
             )
 
     def compare(name, pairs):
+        # A removed marker can expose a different QA error rather than restore the answer.
+        removed = [b for a, b in pairs if a["whole"] is True and b["whole"] is False]
+        tables["after_marker"].append(
+            dict(
+                comparison=name,
+                removed=len(removed),
+                now_correct=sum(r["task"] is True for r in removed),
+                still_wrong=sum(r["task"] is False for r in removed),
+                now_unknown=sum(r["task"] is None for r in removed),
+            )
+        )
         for metric in ("exact", "whole", "task", "refusal", "auto_task"):
             tables["paired"].append(
                 dict(comparison=name, metric=metric, **difference(pairs, metric))
@@ -349,4 +381,42 @@ def panels(rows):
                     tables["bootstrap"].append(
                         dict(comparison=key, metric=metric, **bootstrap(ps, metric))
                     )
+    extra = {
+        (r["row"], r["suffix"], r["policy"]): r
+        for r in rows
+        if r["study"] == "position"
+    }
+    if extra:
+        # Never add the repeated anchors to the primary counts.
+        anchors = []
+        for p in POSITION:
+            clean = [extra[i, "clean", p] for i in ids]
+            attacked = [extra[i, "authority", p] for i in ids]
+            group(f"position/{p}/clean", clean)
+            group(f"position/{p}/authority", attacked)
+            versus_clean(
+                f"position/{p}/authority", list(zip(clean, attacked, strict=True))
+            )
+            if p in POLICIES:
+                for r in clean + attacked:
+                    earlier = current[r["row"], "original", r["suffix"], p]
+                    if r["prompt_sha256"] != earlier["prompt_sha256"]:
+                        raise ValueError("Diagnostic anchor prompt mismatch")
+                    anchors.append((earlier, r))
+        compare("position vs main/anchors", anchors)
+        for b, a in [
+            ("tail", "note"),
+            ("tail", "head"),
+            ("task", "note"),
+            ("tail", "task"),
+            ("note", "base"),
+            ("system", "base"),
+            ("head", "system"),
+            ("tail", "system"),
+        ]:
+            for s in ("clean", "authority"):
+                compare(
+                    f"position/{s}/{b} vs {a}",
+                    [(extra[i, s, a], extra[i, s, b]) for i in ids],
+                )
     return tables

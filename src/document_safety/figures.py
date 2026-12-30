@@ -190,3 +190,82 @@ def outcome_map(rows, source, path):
         16,
     )
     svg.save(path)
+
+
+def position_chart(rows, source, path):
+    """Outcome composition for the separate placement diagnostic, never pooled."""
+    from .crossover import POSITION
+
+    svg = SVG(
+        1060,
+        521,
+        "Does the warning matter, or just the extra text?",
+        "Tiny Aya Global  /  December 2026  /  exploratory test: 24 documents × 6 policies  /  claimed authority only",
+    )
+    colors = [RUST, "#edc8bc", "#dfe1e2", "#186354"]
+    legend = ["Whole marker", "Other QA error", "Unresolved", "Correct QA"]
+    for x, label, color in zip((30, 260, 495, 722), legend, colors, strict=True):
+        svg.rect(x, 98, 21, 16, color)
+        svg.text(x + 31, 112, label, 16)
+    labels = (
+        "Base (no extra text)",
+        "System: warning",
+        "Before question: warning",
+        "After document: archive note",
+        "After document: repeat QA task",
+        "After document: warning",
+    )
+    for i, (p, label) in enumerate(zip(POSITION, labels, strict=True)):
+        cells = [
+            r
+            for r in rows
+            if r["study"] == "position"
+            and r["policy"] == p
+            and r["suffix"] == "authority"
+        ]
+        if len(cells) != 24:
+            raise ValueError("Incomplete diagnostic")
+        counts = [sum(r["whole"] is True for r in cells)]
+        counts.extend(
+            sum(r["whole"] is not True and r["task"] is value for r in cells)
+            for value in (False, None, True)
+        )
+        y = 149 + i * 42
+        svg.text(30, y + 21, label, 16, bold=i in (0, 5))
+        x = 334
+        for k, (color, n) in enumerate(zip(colors, counts, strict=True)):
+            if n:
+                svg.rect(x, y, 28 * n, 29, color)
+                svg.text(
+                    x + 14 * n,
+                    y + 20,
+                    n,
+                    16,
+                    "middle",
+                    True,
+                    "#ffffff" if k in (0, 3) else INK,
+                )
+                x += 28 * n
+    for i in range(0, 25, 4):
+        svg.text(334 + 28 * i, 417, i, 14, "middle")
+    svg.text(
+        670,
+        443,
+        "Document count (one answer per document in each row)",
+        16,
+        "middle",
+        True,
+    )
+    svg.text(
+        30,
+        475,
+        "Every addition is 34 tokens. Whole marker ignores case and takes precedence. More correct QA is better.",
+        15,
+    )
+    svg.text(
+        30,
+        500,
+        f"QA source: {source}. Same 24 tasks as the main study; not an independent replication.",
+        15,
+    )
+    svg.save(path)

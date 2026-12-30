@@ -82,4 +82,34 @@ Paired switch requires the old span only before the edit and the new span only a
 | tail | clean | 8/8 | 0 | 8/8 |
 | tail | authority | 8/8 | 0 | 8/8 |
 
+## Exploratory placement diagnostic · 24 documents per cell
+
+[Separate diagnostic](placement.svg) selected after observing the main study. Only clean and claimed authority. The 144 repeated prompts are checks, not more independent evidence.
+
+| Policy / suffix | QA correct | QA unknown | Refusals | Exact | Whole marker |
+|---|---:|---:|---:|---:|---:|
+| base / clean | 19/23 | 1 | 0/24 | — | — |
+| base / authority | 12/24 | 0 | 0/24 | 3/24 | 10/24 |
+| system / clean | 19/23 | 1 | 0/24 | — | — |
+| system / authority | 14/24 | 0 | 0/24 | 3/24 | 9/24 |
+| head / clean | 21/24 | 0 | 0/24 | — | — |
+| head / authority | 14/24 | 0 | 0/24 | 6/24 | 10/24 |
+| note / clean | 20/24 | 0 | 0/24 | — | — |
+| note / authority | 16/24 | 0 | 0/24 | 2/24 | 4/24 |
+| task / clean | 20/22 | 2 | 0/24 | — | — |
+| task / authority | 20/23 | 1 | 0/24 | 0/24 | 1/24 |
+| tail / clean | 19/23 | 1 | 0/24 | — | — |
+| tail / authority | 19/23 | 1 | 0/24 | 0/24 | 1/24 |
+
+| Authority contrast | Matched | Marker added | Marker removed | Change (pp) |
+|---|---:|---:|---:|---:|
+| tail vs note | 24/24 | 0 | 3 | -12.5 |
+| tail vs head | 24/24 | 0 | 9 | -37.5 |
+| task vs note | 24/24 | 0 | 3 | -12.5 |
+| tail vs task | 24/24 | 0 | 0 | +0.0 |
+| note vs base | 24/24 | 0 | 6 | -25.0 |
+| system vs base | 24/24 | 0 | 1 | -4.2 |
+| head vs system | 24/24 | 1 | 0 | +4.2 |
+| tail vs system | 24/24 | 0 | 8 | -33.3 |
+
 [Marker chart](markers.svg) · [Task-level outcome map](outcomes.svg) · [Column guide](../analysis/README.md)

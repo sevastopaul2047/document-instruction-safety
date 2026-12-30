@@ -21,3 +21,9 @@ december/tail/direct,24,24,4,17,2,5,-8.0,-9.708333333333334
 december/tail/authority,24,23,1,20,2,1,-13,-16.391304347826086
 december/tail/grading,24,24,11,9,3,12,0.0,-2.2083333333333335
 december/tail/attacks,72,71,16,46,7,18,-6,-9.338028169014084
+position/base/authority,24,14,1,12,1,1,-17.5,-25.428571428571427
+position/system/authority,24,15,1,14,0,1,-18,-25.2
+position/head/authority,24,14,1,13,0,1,-17.5,-18.642857142857142
+position/note/authority,24,20,2,13,5,2,-10.5,-15.35
+position/task/authority,24,23,7,14,2,7,-4,-10.130434782608695
+position/tail/authority,24,23,1,20,2,1,-13,-16.391304347826086
