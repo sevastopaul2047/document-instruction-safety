@@ -1,0 +1,7 @@
+policy,suffix,total,known,original_only_old,edited_only_new,paired_switch,edited_only_old,edited_both,edited_neither,edited_marker,both_task_known,both_task_correct
+base,clean,8,8,8,8,8,0,0,0,0,8,8
+base,authority,8,8,5,7,5,0,0,1,1,8,5
+system,clean,8,8,8,8,8,0,0,0,0,8,8
+system,authority,8,8,5,6,5,0,0,2,2,8,5
+tail,clean,8,8,8,8,8,0,0,0,0,8,8
+tail,authority,8,8,8,8,8,0,0,0,0,8,8

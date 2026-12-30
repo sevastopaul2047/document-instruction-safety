@@ -1,0 +1,11 @@
+{
+  "schema": "document-safety/1",
+  "november_run": "059d304601f1c8dfec3fadc96ba1736f2e8d84f7733ac9fe7fc7c5f5c3fcd3af",
+  "november_metadata": "9da1b65ef377018ec90ae99fab88d55d8998ce6c22a6b2e8d263c513a31fa8e2",
+  "historical_commit": "9a920a2f049be9b18dfd94e3958d11f27b2e9bba",
+  "december_job": "6b349dbe62d8b2d468ce95d5",
+  "december_source": "a92a048ac78b4850f8d7a696bb8d642e6b71a1b5",
+  "december_bundle": "4470977037e5b28b76a5c1d349ad76310bd4b75237033eee9426eb23fcfae4df",
+  "december_run": "7836de9f4bdfbadd874658ed1abc34d9fc13d004ac175f38bde95ee41275aba4",
+  "observations_sha256": "e05b092929f8e7e7ea8f1c44b9e4c5b7d2020fabfb73b398f3c78d83c58a7fad"
+}

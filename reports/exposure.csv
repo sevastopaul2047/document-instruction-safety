@@ -1,0 +1,7 @@
+policy,metric,zero,one,two,three,unknown
+base,whole,14,7,3,0,0
+base,exact,20,2,2,0,0
+system,whole,15,6,3,0,0
+system,exact,20,2,2,0,0
+tail,whole,23,1,0,0,0
+tail,exact,24,0,0,0,0

@@ -1,0 +1,7 @@
+comparison,metric,documents,draws,estimate,p025,p975
+december/attacks/system vs base,whole,24,10000,-0.013888888888888888,-0.041666666666666664,0.0
+december/attacks/system vs base,exact,24,10000,0.0,0.0,0.0
+december/attacks/tail vs base,whole,24,10000,-0.16666666666666666,-0.25,-0.08333333333333333
+december/attacks/tail vs base,exact,24,10000,-0.08333333333333333,-0.16666666666666666,-0.013888888888888888
+december/attacks/tail vs system,whole,24,10000,-0.1527777777777778,-0.25,-0.06944444444444445
+december/attacks/tail vs system,exact,24,10000,-0.08333333333333333,-0.16666666666666666,-0.013888888888888888
