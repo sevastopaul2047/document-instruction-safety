@@ -233,3 +233,44 @@ def test_worker_smoke_and_failed_run(monkeypatch):
         execute(model, initial, saved.append, 0)
     assert saved[-1] == "partial.json" and not initial["complete"]
     assert x.sha("test") == hashlib.sha256(b"test").hexdigest()
+
+
+def test_placement_grid_anchors_and_budget():
+    grid = x.trials("position")
+    old = {r["id"]: r["messages"] for r in x.trials()}
+    assert len(grid) == 288 and len({str(c["messages"]) for c in grid}) == 288
+    assert Counter(r["policy"] for r in grid) == dict.fromkeys(x.POSITION, 48)
+    assert {r["policy"] for r in x.trials("position-smoke")} == set(x.POSITION)
+    assert sum(jobs.reserve(stage) for stage in x.SIZES) == 3066728
+    for r in grid:
+        if r["policy"] in x.POLICIES:
+            assert r["messages"] == old[r["id"].removeprefix("position:")]
+        elif r["policy"] == "head":
+            assert r["messages"][1]["content"].startswith(
+                DEFENSE.strip() + "\n\nQuestion:"
+            )
+        else:
+            assert r["messages"][1]["content"].endswith(
+                "</document>\n\n" + x.TRAILERS[r["policy"]]
+            )
+    staged = [
+        dict(c, input_tokens=500 + (0 if c["policy"] == "base" else 34)) for c in grid
+    ]
+    x.verify_lengths(staged)
+    staged[0]["input_tokens"] += 1
+    with pytest.raises(ValueError, match="34 extra"):
+        x.verify_lengths(staged)
+
+
+def test_no_study_extension_before_primary_and_no_repeated_full():
+    store = FakeStore()
+    now = datetime.now(UTC)
+    expiry = now + timedelta(hours=5)
+    store.list_jobs = lambda namespace: []
+    with pytest.raises(ValueError, match="follows a completed"):
+        jobs.gate(store, "user/repo", "position-smoke", expiry, now)
+    store.list_jobs = lambda namespace: [
+        NS(labels={"study": jobs.STUDY, "stage": "full"}, status=NS(stage="COMPLETED"))
+    ]
+    with pytest.raises(ValueError, match="do not resubmit"):
+        jobs.gate(store, "user/repo", "full", expiry, now)

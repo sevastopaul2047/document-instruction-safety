@@ -12,14 +12,15 @@ import zipfile
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from document_safety.crossover import SIZES, trials, verify_run
+from document_safety.crossover import CHECKS, SIZES, trials, verify_run
 from document_safety.hub_store import persist, private_head, readback
 from document_safety.prepare_data import ROOT
 
 # pytorch/pytorch:2.14.1-cuda13.0-cudnn9-runtime, linux/amd64
 IMAGE = "pytorch/pytorch@sha256:3c0b174a1339193a5bcc4b37d737c9f5ca3c4782a2293d3888e4271367eddf44"
 FLAVOR = "a10g-small"
-LIMIT = {"smoke": 15, "full": 65}  # minutes
+LIMIT = {"smoke": 15, "full": 65, "position-smoke": 15, "position": 45}  # minutes
+ORIGINAL_BUNDLE = "4470977037e5b28b76a5c1d349ad76310bd4b75237033eee9426eb23fcfae4df"
 QUEUE = 10
 PRICE_LIMIT = 16667  # micro-USD/min
 CAP = 5_000_000  # micro-USD, cumulative even on failure
@@ -85,10 +86,12 @@ def gate(api, repo, stage, expiry, now):
     ):
         raise ValueError("Check competing or nonterminal Jobs first")
     prior = [j for j in jobs if (j.labels or {}).get("study") == STUDY]
-    if any(
-        j.labels["stage"] == "full" and j.status.stage == "COMPLETED" for j in prior
-    ):
-        raise ValueError("Study already complete; do not resubmit")
+    completed = {j.labels["stage"] for j in prior if j.status.stage == "COMPLETED"}
+    target = "position" if stage.startswith("position") else "full"
+    if target in completed:
+        raise ValueError("Study stage already complete; do not resubmit")
+    if target == "position" and "full" not in completed:
+        raise ValueError("The diagnostic follows a completed main study")
     reserved = reserve(stage) + sum(reserve(j.labels["stage"]) for j in prior)
     hw = next(x for x in api.list_jobs_hardware() if x.name == FLAVOR)
     if (
@@ -114,7 +117,7 @@ def gate(api, repo, stage, expiry, now):
     return owner, reserved
 
 
-def get_artifact(api, repo, job_id, stage):
+def get_artifact(api, repo, job_id, stage, *, archive=False):
     owner = api.whoami()["name"]
     head = private_head(api, repo, owner)
     job = api.inspect_job(namespace=owner, job_id=job_id)
@@ -128,10 +131,11 @@ def get_artifact(api, repo, job_id, stage):
     data = readback(api, repo, f"runs/{job_id}/run.json", head)
     run = json.loads(data)
     verify_run(run, stage, job_id)
-    if (
-        run["image"] != IMAGE
-        or run["bundle_sha256"] != hashlib.sha256(bundle()).hexdigest()
-    ):
+    allowed = {hashlib.sha256(bundle()).hexdigest()}
+    # Historical downloads only. A new submission always needs a smoke on today's bundle.
+    if archive and stage in ("smoke", "full"):
+        allowed.add(ORIGINAL_BUNDLE)
+    if run["image"] != IMAGE or run["bundle_sha256"] not in allowed:
         raise ValueError(
             "Image or worker differs; use the corresponding source revision"
         )
@@ -177,19 +181,19 @@ def main():
     if args.fetch:
         if not args.out:
             p.error("--fetch requires --out")
-        raw = get_artifact(api, repo, args.fetch, stage)
+        raw = get_artifact(api, repo, args.fetch, stage, archive=True)
         with args.out.open("xb") as f:
             f.write(raw)
         print(f"Verified SHA256 {hashlib.sha256(raw).hexdigest()}")
         return
     if args.out or not args.grant_expiry or not args.grant_expiry.tzinfo:
         p.error("Submission needs exact --grant-expiry with timezone and no --out")
-    if stage == "full":
+    if stage in CHECKS:
         if not args.verified_smoke:
             p.error(
                 "Check smoke output and actual grant-only charge before --verified-smoke JOB_ID"
             )
-        get_artifact(api, repo, args.verified_smoke, "smoke")
+        get_artifact(api, repo, args.verified_smoke, CHECKS[stage])
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT):
         p.error("Commit and inspect changes before submitting")
     source = subprocess.check_output(

@@ -13,6 +13,7 @@ from document_safety.crossover import (
     TEMPLATE,
     sha,
     trials,
+    verify_lengths,
     verify_prompt,
     verify_run,
 )
@@ -88,6 +89,10 @@ def check_tok(tokenizer, rows, saved, generated_ids):
                 r["output_tokens"]
                 - len(tokenizer(r["raw_output"], add_special_tokens=False)["input_ids"])
             ] += 1
+    if rows[0].get("id", "").startswith("position:"):
+        verify_lengths(
+            [dict(r, input_tokens=n) for r, n in zip(rows, lengths, strict=True)]
+        )
     return {
         "prompts": len(rows),
         "input_tokens": [min(lengths), max(lengths)],
@@ -120,6 +125,10 @@ def main():
     if sha(str(tokenizer.chat_template)) != TEMPLATE:
         raise ValueError("Unexpected template")
     print("Full grid", check_tok(tokenizer, trials(), False, False))
+    print(
+        "Position grid (+34 tokens each)",
+        check_tok(tokenizer, trials("position"), False, False),
+    )
     if args.input:
         with (args.input / "responses.jsonl").open(encoding="utf-8") as f:
             print(
