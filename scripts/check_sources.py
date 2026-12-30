@@ -16,7 +16,7 @@ from document_safety.crossover import (
     verify_prompt,
     verify_run,
 )
-from document_safety.prepare_data import load_selection
+from document_safety.prepare_data import VIEWER, load_selection
 
 DATA_REV = "5d06741ca0d25a3facb6c4a2c16707e89f1af072"
 PARQUET_SHA256 = "d7f05ab893a43d7cde8dc1a6995a0ee50fb0b3083b59fd05bfc064d3a63d2bd2"
@@ -42,6 +42,25 @@ def check_data():
         if data[record["source_row"]] != record["original"]:
             raise ValueError("Pinned data no longer matches original row")
     return len(records)
+
+
+def live_drift():
+    """Optional diagnosis, not a refresh. Compare each field; never store live rows."""
+    from urllib.request import urlopen
+
+    with urlopen(VIEWER, timeout=30) as response:
+        live = json.load(response)
+    if (live["config"], live["split"]) != ("default", "dolly_closed_qa"):
+        raise ValueError("Different dataset selection")
+    index = {r["row_idx"]: r for r in live["rows"]}
+    changed = Counter()
+    for record in load_selection():
+        new = index[record["source_row"]]
+        if new["truncated_cells"]:
+            raise ValueError("Live rows truncated")
+        row, old = new["row"], record["original"]
+        changed.update(k for k in row.keys() | old.keys() if row.get(k) != old.get(k))
+    return dict(sorted(changed.items()))
 
 
 def check_tok(tokenizer, rows, saved, generated_ids):
@@ -82,8 +101,15 @@ def main():
     p.add_argument("--input", type=Path, help="Optional historical run directory")
     p.add_argument("--run", type=Path, help="Optional December worker run.json")
     p.add_argument("--data-only", action="store_true")
+    p.add_argument(
+        "--live",
+        action="store_true",
+        help="Diagnose mutable viewer differences without refreshing the snapshot",
+    )
     args = p.parse_args()
     print("Exact Parquet matches:", check_data())
+    if args.live:
+        print("Changed fields vs viewer (row counts):", live_drift())
     if args.data_only:
         return
     from transformers import AutoTokenizer

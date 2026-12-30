@@ -1,0 +1,7 @@
+# Content hashes and the allowlisted Jobs bundle use these exact line endings.
+*.py text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.csv text eol=lf
+*.svg text eol=lf
+*.md text eol=lf

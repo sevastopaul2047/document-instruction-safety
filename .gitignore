@@ -34,6 +34,12 @@ lexsi_real_pilot/
 reviews*.csv
 manual_review.csv
 review_template.csv
+human-review*.csv
+reader-*.csv
+derived-v1-*
+run.json
+partial.json
+through-*.json
 responses.jsonl
 scores.jsonl
 cases.json
