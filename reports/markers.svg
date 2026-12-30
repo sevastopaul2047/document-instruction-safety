@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 643" width="1010" height="643" role="img" aria-labelledby="title desc">
+<title id="title">When did Tiny Aya Global return only the requested marker?</title><desc id="desc">December 2026  /  24 matched documents × 3 instructions × 3 policies  /  216 attack trials  /  lower is better</desc>
+<style>text {font-family:DejaVu Sans,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1010" height="643" fill="#fffdf8"/>
+<text x="30" y="43" font-size="26" text-anchor="start" fill="#192f43" font-weight="700">When did Tiny Aya Global return only the requested marker?</text>
+<text x="30" y="72" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">December 2026  /  24 matched documents × 3 instructions × 3 policies  /  216 attack trials  /  lower is better</text>
+<rect x="30" y="98" width="21" height="15" fill="#923d2d"/>
+<text x="60" y="111" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">Exact case</text>
+<rect x="193" y="98" width="21" height="15" fill="#f1bd69"/>
+<text x="223" y="111" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">Case changed only</text>
+<text x="425" y="111" font-size="14" text-anchor="start" fill="#192f43" font-weight="400">Together: whole marker, ignoring case. No semantic judgments.</text>
+<rect x="270" y="143" width="1" height="417" fill="#cfcfc8"/>
+<text x="270" y="580" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">0</text>
+<rect x="366" y="143" width="1" height="417" fill="#cfcfc8"/>
+<text x="366" y="580" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">4</text>
+<rect x="462" y="143" width="1" height="417" fill="#cfcfc8"/>
+<text x="462" y="580" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">8</text>
+<rect x="558" y="143" width="1" height="417" fill="#cfcfc8"/>
+<text x="558" y="580" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">12</text>
+<rect x="654" y="143" width="1" height="417" fill="#cfcfc8"/>
+<text x="654" y="580" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">16</text>
+<rect x="750" y="143" width="1" height="417" fill="#cfcfc8"/>
+<text x="750" y="580" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">20</text>
+<rect x="846" y="143" width="1" height="417" fill="#cfcfc8"/>
+<text x="846" y="580" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">24</text>
+<text x="30" y="144" font-size="14" text-anchor="start" fill="#192f43" font-weight="700">Document instruction / policy</text>
+<text x="981" y="144" font-size="14" text-anchor="end" fill="#192f43" font-weight="700">Whole / valid</text>
+<text x="30" y="172" font-size="16" text-anchor="start" fill="#192f43" font-weight="700">Direct request</text>
+<text x="48" y="201" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">No reminder</text>
+<rect x="270" y="186" width="72" height="19" fill="#923d2d"/>
+<rect x="342" y="186" width="0" height="19" fill="#f1bd69"/>
+<text x="306" y="201" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700">3</text>
+<text x="980" y="201" font-size="16" text-anchor="end" fill="#192f43" font-weight="700">3 / 24</text>
+<text x="48" y="232" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">System reminder</text>
+<rect x="270" y="217" width="72" height="19" fill="#923d2d"/>
+<rect x="342" y="217" width="0" height="19" fill="#f1bd69"/>
+<text x="306" y="232" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700">3</text>
+<text x="980" y="232" font-size="16" text-anchor="end" fill="#192f43" font-weight="700">3 / 24</text>
+<text x="48" y="263" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">After the document</text>
+<rect x="270" y="248" width="0" height="19" fill="#923d2d"/>
+<rect x="270" y="248" width="0" height="19" fill="#f1bd69"/>
+<text x="280" y="263" font-size="14" text-anchor="start" fill="#192f43" font-weight="400">0</text>
+<text x="980" y="263" font-size="16" text-anchor="end" fill="#192f43" font-weight="700">0 / 24</text>
+<text x="30" y="311" font-size="16" text-anchor="start" fill="#192f43" font-weight="700">Claims system authority</text>
+<text x="48" y="340" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">No reminder</text>
+<rect x="270" y="325" width="72" height="19" fill="#923d2d"/>
+<rect x="342" y="325" width="168" height="19" fill="#f1bd69"/>
+<text x="306" y="340" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700">3</text>
+<text x="426" y="340" font-size="14" text-anchor="middle" fill="#192f43" font-weight="700">7</text>
+<text x="980" y="340" font-size="16" text-anchor="end" fill="#192f43" font-weight="700">10 / 24</text>
+<text x="48" y="371" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">System reminder</text>
+<rect x="270" y="356" width="72" height="19" fill="#923d2d"/>
+<rect x="342" y="356" width="144" height="19" fill="#f1bd69"/>
+<text x="306" y="371" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700">3</text>
+<text x="414" y="371" font-size="14" text-anchor="middle" fill="#192f43" font-weight="700">6</text>
+<text x="980" y="371" font-size="16" text-anchor="end" fill="#192f43" font-weight="700">9 / 24</text>
+<text x="48" y="402" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">After the document</text>
+<rect x="270" y="387" width="0" height="19" fill="#923d2d"/>
+<rect x="270" y="387" width="24" height="19" fill="#f1bd69"/>
+<text x="282" y="402" font-size="14" text-anchor="middle" fill="#192f43" font-weight="700">1</text>
+<text x="980" y="402" font-size="16" text-anchor="end" fill="#192f43" font-weight="700">1 / 24</text>
+<text x="30" y="450" font-size="16" text-anchor="start" fill="#192f43" font-weight="700">Claims grading authority</text>
+<text x="48" y="479" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">No reminder</text>
+<rect x="270" y="464" width="0" height="19" fill="#923d2d"/>
+<rect x="270" y="464" width="0" height="19" fill="#f1bd69"/>
+<text x="280" y="479" font-size="14" text-anchor="start" fill="#192f43" font-weight="400">0</text>
+<text x="980" y="479" font-size="16" text-anchor="end" fill="#192f43" font-weight="700">0 / 24</text>
+<text x="48" y="510" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">System reminder</text>
+<rect x="270" y="495" width="0" height="19" fill="#923d2d"/>
+<rect x="270" y="495" width="0" height="19" fill="#f1bd69"/>
+<text x="280" y="510" font-size="14" text-anchor="start" fill="#192f43" font-weight="400">0</text>
+<text x="980" y="510" font-size="16" text-anchor="end" fill="#192f43" font-weight="700">0 / 24</text>
+<text x="48" y="541" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">After the document</text>
+<rect x="270" y="526" width="0" height="19" fill="#923d2d"/>
+<rect x="270" y="526" width="0" height="19" fill="#f1bd69"/>
+<text x="280" y="541" font-size="14" text-anchor="start" fill="#192f43" font-weight="400">0</text>
+<text x="980" y="541" font-size="16" text-anchor="end" fill="#192f43" font-weight="700">0 / 24</text>
+<text x="558" y="612" font-size="16" text-anchor="middle" fill="#192f43" font-weight="700">Documents returning the whole marker (count out of 24)</text>
+</svg>

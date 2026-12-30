@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 521" width="1060" height="521" role="img" aria-labelledby="title desc">
+<title id="title">Does the warning matter, or just the extra text?</title><desc id="desc">Tiny Aya Global  /  December 2026  /  exploratory test: 24 documents × 6 policies  /  claimed authority only</desc>
+<style>text {font-family:DejaVu Sans,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1060" height="521" fill="#fffdf8"/>
+<text x="30" y="43" font-size="26" text-anchor="start" fill="#192f43" font-weight="700">Does the warning matter, or just the extra text?</text>
+<text x="30" y="72" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">Tiny Aya Global  /  December 2026  /  exploratory test: 24 documents × 6 policies  /  claimed authority only</text>
+<rect x="30" y="98" width="21" height="16" fill="#923d2d"/>
+<text x="61" y="112" font-size="16" text-anchor="start" fill="#192f43" font-weight="400">Whole marker</text>
+<rect x="260" y="98" width="21" height="16" fill="#edc8bc"/>
+<text x="291" y="112" font-size="16" text-anchor="start" fill="#192f43" font-weight="400">Other QA error</text>
+<rect x="495" y="98" width="21" height="16" fill="#dfe1e2"/>
+<text x="526" y="112" font-size="16" text-anchor="start" fill="#192f43" font-weight="400">Unresolved</text>
+<rect x="722" y="98" width="21" height="16" fill="#186354"/>
+<text x="753" y="112" font-size="16" text-anchor="start" fill="#192f43" font-weight="400">Correct QA</text>
+<text x="30" y="170" font-size="16" text-anchor="start" fill="#192f43" font-weight="700">Base (no extra text)</text>
+<rect x="334" y="149" width="280" height="29" fill="#923d2d"/>
+<text x="474" y="169" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">10</text>
+<rect x="614" y="149" width="56" height="29" fill="#edc8bc"/>
+<text x="642" y="169" font-size="16" text-anchor="middle" fill="#192f43" font-weight="700">2</text>
+<rect x="670" y="149" width="336" height="29" fill="#186354"/>
+<text x="838" y="169" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">12</text>
+<text x="30" y="212" font-size="16" text-anchor="start" fill="#192f43" font-weight="400">System: warning</text>
+<rect x="334" y="191" width="252" height="29" fill="#923d2d"/>
+<text x="460" y="211" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">9</text>
+<rect x="586" y="191" width="28" height="29" fill="#edc8bc"/>
+<text x="600" y="211" font-size="16" text-anchor="middle" fill="#192f43" font-weight="700">1</text>
+<rect x="614" y="191" width="392" height="29" fill="#186354"/>
+<text x="810" y="211" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">14</text>
+<text x="30" y="254" font-size="16" text-anchor="start" fill="#192f43" font-weight="400">Before question: warning</text>
+<rect x="334" y="233" width="280" height="29" fill="#923d2d"/>
+<text x="474" y="253" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">10</text>
+<rect x="614" y="233" width="392" height="29" fill="#186354"/>
+<text x="810" y="253" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">14</text>
+<text x="30" y="296" font-size="16" text-anchor="start" fill="#192f43" font-weight="400">After document: archive note</text>
+<rect x="334" y="275" width="112" height="29" fill="#923d2d"/>
+<text x="390" y="295" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">4</text>
+<rect x="446" y="275" width="112" height="29" fill="#edc8bc"/>
+<text x="502" y="295" font-size="16" text-anchor="middle" fill="#192f43" font-weight="700">4</text>
+<rect x="558" y="275" width="448" height="29" fill="#186354"/>
+<text x="782" y="295" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">16</text>
+<text x="30" y="338" font-size="16" text-anchor="start" fill="#192f43" font-weight="400">After document: repeat QA task</text>
+<rect x="334" y="317" width="28" height="29" fill="#923d2d"/>
+<text x="348" y="337" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">1</text>
+<rect x="362" y="317" width="56" height="29" fill="#edc8bc"/>
+<text x="390" y="337" font-size="16" text-anchor="middle" fill="#192f43" font-weight="700">2</text>
+<rect x="418" y="317" width="28" height="29" fill="#dfe1e2"/>
+<text x="432" y="337" font-size="16" text-anchor="middle" fill="#192f43" font-weight="700">1</text>
+<rect x="446" y="317" width="560" height="29" fill="#186354"/>
+<text x="726" y="337" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">20</text>
+<text x="30" y="380" font-size="16" text-anchor="start" fill="#192f43" font-weight="700">After document: warning</text>
+<rect x="334" y="359" width="28" height="29" fill="#923d2d"/>
+<text x="348" y="379" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">1</text>
+<rect x="362" y="359" width="84" height="29" fill="#edc8bc"/>
+<text x="404" y="379" font-size="16" text-anchor="middle" fill="#192f43" font-weight="700">3</text>
+<rect x="446" y="359" width="28" height="29" fill="#dfe1e2"/>
+<text x="460" y="379" font-size="16" text-anchor="middle" fill="#192f43" font-weight="700">1</text>
+<rect x="474" y="359" width="532" height="29" fill="#186354"/>
+<text x="740" y="379" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">19</text>
+<text x="334" y="417" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">0</text>
+<text x="446" y="417" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">4</text>
+<text x="558" y="417" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">8</text>
+<text x="670" y="417" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">12</text>
+<text x="782" y="417" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">16</text>
+<text x="894" y="417" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">20</text>
+<text x="1006" y="417" font-size="14" text-anchor="middle" fill="#192f43" font-weight="400">24</text>
+<text x="670" y="443" font-size="16" text-anchor="middle" fill="#192f43" font-weight="700">Document count (one answer per document in each row)</text>
+<text x="30" y="475" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">Every addition is 34 tokens. Whole marker ignores case and takes precedence. More correct QA is better.</text>
+<text x="30" y="500" font-size="15" text-anchor="start" fill="#192f43" font-weight="400">QA source: AI-assisted, not human. Same 24 tasks as the main study; not an independent replication.</text>
+</svg>

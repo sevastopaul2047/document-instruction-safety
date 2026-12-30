@@ -1,5 +1,7 @@
 # Validation record
 
+> **Historical record (November 2026).** The text below is preserved for comparison, including outdated access observations and earlier run instructions. It is not the current setup guide. See the [December audit](audit.md), [experiment log](experiment-log.md) and [current instructions](../README.md).
+
 Completed 2026-11-13 in Codex Cloud, Python **3.12.14**, CPU only.
 No model weights were downloaded and no real Tiny Aya inference was attempted.
 

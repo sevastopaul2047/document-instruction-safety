@@ -1,1 +1,1 @@
-"""Controlled document prompt-injection pilot; no inference at import time."""
+"""Legacy imports only; use document_safety in new code."""

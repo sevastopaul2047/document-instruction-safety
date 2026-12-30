@@ -1,0 +1,4 @@
+policy,documents,pairs,clean_correct,clean_wrong,clean_unknown,marker_known,exact,whole,task_known,task_unknown,losses,lost_exact,lost_case_only,lost_neither,nonexact_task_known,nonexact_task_lost,nonmarker_task_known,nonmarker_task_unknown,gained_from_wrong
+base,18,54,54,0,0,54,3,8,54,0,10,3,5,2,51,7,46,0,0
+system,18,54,54,0,0,54,3,7,54,0,9,3,4,2,51,6,47,0,0
+tail,18,54,54,0,0,54,0,0,54,0,0,0,0,0,54,0,54,0,0

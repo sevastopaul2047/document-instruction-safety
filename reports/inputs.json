@@ -1,0 +1,8 @@
+{
+  "utility_source": "AI-assisted, not human",
+  "assessment_sha256": "b869d4a395e73b3904af3ac03a29010497af66a42318a9ee1e7ecfba610f29e5",
+  "observations_sha256": "e2ef95853f8b1424677941f10955b2779de53c8336a2a5d06cb8ca3f1437bfaa",
+  "rows": 849,
+  "bootstrap_seed": 42,
+  "bootstrap_draws": 10000
+}

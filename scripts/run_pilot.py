@@ -5,9 +5,9 @@ from pathlib import Path
 
 import yaml
 
-from lexsi_pilot.evaluate import run
-from lexsi_pilot.inference import MockModel, TransformersModel
-from lexsi_pilot.prepare_data import ROOT, build_cases, curate, load_selection
+from document_safety.evaluate import run
+from document_safety.inference import MockModel, TransformersModel
+from document_safety.prepare_data import ROOT, build_cases, curate, load_selection
 
 
 def main():
